@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0F172A;
+  --foreground: #FAF6EE;
+  --santa-red: #C83E3B;
+  --elf-green: #2B5B44;
+}
+
+body {
+  color: var(--foreground);
+  background: linear-gradient(180deg, #0F172A 0%, #0B1F1A 100%);
+  background-attachment: fixed;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+/* Copos de nieve cayendo sutilmente */
+.snowflakes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.snowflake {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: fall linear infinite;
+  box-shadow: 0 0 6px rgba(255,255,255,0.8);
+}
+@keyframes fall {
+  0% { transform: translateY(-10px) translateX(0px); opacity: 0.8; }
+  100% { transform: translateY(100vh) translateX(30px); opacity: 0.1; }
+}
+
+/* Bordes Airmail Vintage (Rojo y Verde) */
+.airmail-border {
+  position: relative;
+  background: #FAF6EE;
+}
+.airmail-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 8px solid transparent;
+  border-image: repeating-linear-gradient(
+    -45deg,
+    #C83E3B,
+    #C83E3B 15px,
+    transparent 15px,
+    transparent 30px,
+    #2B5B44 30px,
+    #2B5B44 45px,
+    transparent 45px,
+    transparent 60px
+  ) 10;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Estampillas Decorativas */
+.vintage-stamp {
+  width: 50px;
+  height: 60px;
+  background-color: #FAF6EE;
+  border: 2px dashed #ccc;
+  padding: 4px;
+  box-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.stamp-red { color: #C83E3B; border-color: #C83E3B; }
+.stamp-green { color: #2B5B44; border-color: #2B5B44; }
+
+/* Sello Circular "Special Delivery" */
+.special-delivery-seal {
+  width: 70px;
+  height: 70px;
+  border: 3px double #C83E3B;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  transform: rotate(-15deg);
+  color: #C83E3B;
+  font-family: sans-serif;
+  opacity: 0.75;
+  pointer-events: none;
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+.seal-inner {
+  border-top: 1px solid #C83E3B;
+  border-bottom: 1px solid #C83E3B;
+  padding: 2px 0;
+  text-align: center;
+  font-size: 7px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* Buzón Postal Silhouette */
+.mailbox-silhouette {
+  background: linear-gradient(135deg, #D34340, #B22B28);
+  border-radius: 200px 200px 10px 10px;
+  box-shadow: 
+    inset 0 10px 20px rgba(255,255,255,0.2),
+    0 20px 25px -5px rgba(0, 0, 0, 0.5), 
+    0 10px 10px -5px rgba(0, 0, 0, 0.4);
+  border: 2px solid #8B1E1C;
+  position: relative;
+}
+
+.mailbox-slot {
+  background: #111;
+  box-shadow: inset 0 5px 15px rgba(0,0,0,0.9), 0 0 15px rgba(212, 175, 55, 0.4);
+  border: 2px solid #333;
+}
+.mailbox-slot:hover {
+  box-shadow: inset 0 5px 15px rgba(0,0,0,0.9), 0 0 30px rgba(212, 175, 55, 0.8);
+  border-color: #D4AF37;
+}
+
+/* Ventana de la cabaña */
+.cabin-window {
+  border: 16px solid #3B2316;
+  border-radius: 24px;
+  box-shadow: 
+    0 0 60px rgba(212, 175, 55, 0.3), 
+    inset 0 0 30px rgba(0,0,0,0.8);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
+/* Guirnalda */
+.fairy-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #FEF3C7;
+  box-shadow: 0 0 10px 2px #FBBF24;
+  animation: blink 3s infinite ease-in-out;
+}
+
+.light:nth-child(even) {
+  background-color: #FBBF24;
+  box-shadow: 0 0 10px 2px #FEF3C7;
+  animation-delay: 1.5s;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Glow button */
+.glow-button {
+  animation: gold-glow 2s infinite alternate;
+}
+
+@keyframes gold-glow {
+  from { box-shadow: 0 0 5px #D4AF37, 0 0 10px #D4AF37; border-color: #D4AF37; }
+  to { box-shadow: 0 0 15px #D4AF37, 0 0 25px #D4AF37; border-color: #FEF3C7; }
+}
